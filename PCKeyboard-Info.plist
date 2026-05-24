@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+    <!-- Required: identifies this as a custom keyboard extension -->
+    <key>NSExtension</key>
+    <dict>
+
+        <key>NSExtensionAttributes</key>
+        <dict>
+            <!-- Keyboard only handles ASCII; no IME / CJK composition needed -->
+            <key>IsASCIICapable</key>
+            <true/>
+
+            <!-- Left-to-right layout -->
+            <key>PrefersRightToLeft</key>
+            <false/>
+
+            <!-- Primary locale for the keyboard -->
+            <key>PrimaryLanguage</key>
+            <string>en-US</string>
+
+            <!--
+                RequestsOpenAccess NO  →  sandboxed; no network, no shared containers.
+                Set to YES (and update entitlements) only if you need Ctrl+V paste
+                or other clipboard access beyond what iOS 16 allows by default.
+            -->
+            <key>RequestsOpenAccess</key>
+            <false/>
+        </dict>
+
+        <!-- Extension point identifier for custom keyboards — do not change -->
+        <key>NSExtensionPointIdentifier</key>
+        <string>com.apple.keyboard-input-mode</string>
+
+        <!-- The view controller class Xcode should instantiate -->
+        <key>NSExtensionPrincipalClass</key>
+        <string>$(PRODUCT_MODULE_NAME).KeyboardViewController</string>
+
+    </dict>
+
+</dict>
+</plist>
